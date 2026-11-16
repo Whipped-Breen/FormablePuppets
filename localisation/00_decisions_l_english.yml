@@ -107,6 +107,10 @@
  IU_Puppet_subject_DEF:0 "$OVERLORDADJ$ Idel Ural"
  IU_Puppet_subject_ADJ:0 "$OVERLORDADJ$ Idel Uralic"
  
+ BC_Puppet_subject:0 "$OVERLORDADJ$ West Indies"
+ BC_Puppet_subject_DEF:0 "The $OVERLORDADJ$ West Indies"
+ BC_Puppet_subject_ADJ:0 "$OVERLORDADJ$ West Indian"
+ 
  NAP_tooltip:0 "Merges [USA.getnameDef] and [CAN.getnameDef] to create a pan North American state."
  ICP_tooltip:0 "Merges [VIN.getnameDef], [LAO.getnameDef] and [CAM.getnameDef] to create a pan Indochinese state."
  IIP_tooltip:0 "Merges [INS.getnameDef] and [MAL.getnameDef] to create a pan Indonesian state."
@@ -131,6 +135,7 @@
  ASP_tooltip:0 "Merges Australasia to create a pan Australasian state."
  SBP_tooltip:0 "Merges all Siberian nations to create a pan Siberian state."
  IUP_tooltip:0 "Merges [MEL.getnameDef], [CHU.getnameDef], [TAT.getnameDef], [UDM.getnameDef] and [BSK.getnameDef] to create a pan Idel Uralic state."
+ BCP_tooltip:0 "Merges [BLZ.getnameDef], [BAH.getnameDef], [JAM.getnameDef], [TRI.getnameDef], [BAS.getnameDef] and [GYA.getnameDef] to create the West Indies State."
  
  formable_puppets:0 "Formable Puppets"
  formable_puppets_desc:0 "In order to fully harness the power of the nations under our control we must Merges them to form miniature superpowers and make our governance of them simpler."
@@ -159,6 +164,7 @@
  create_caucasus_puppet:0 "Create [ROOT.GetAdjective] Caucasian Puppet State"
  create_trans_siberian_puppet:0 "Create [ROOT.GetAdjective] Trans Siberian Puppet State"
  create_idel_ural_puppet:0 "Create [ROOT.GetAdjective] Idel Ural Puppet State"
+ create_british_west_indies_puppet:0 "Create [ROOT.GetAdjective] West Indian Puppet State"
 
  PSA:0 "Pacific States of America"
  PSA_DEF:0 "the Pacific States of America"

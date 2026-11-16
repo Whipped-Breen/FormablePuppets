@@ -8,7 +8,7 @@ characters={
 		}
 		country_leader={
 			ideology=fascism_ideology
-			traits={ warrior_code }
+			traits={ warrior_code eager_collaborator }
 			expire="1965.1.1.1"
 			id=-1
 		}

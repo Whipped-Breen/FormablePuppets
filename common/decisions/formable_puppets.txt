@@ -11,9 +11,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -70,9 +68,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -123,9 +119,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -215,9 +209,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -282,9 +274,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -337,9 +327,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -394,9 +382,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -453,9 +439,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -508,9 +492,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -548,6 +530,15 @@ formable_puppets = {
 					set_temp_variable = { puppet_state = this }
 					DEN = { every_unit_leader = { set_nationality = puppet_state } }
 					SWE = { every_unit_leader = { set_nationality = puppet_state } }
+					if = {
+						limit = { any_country = { original_tag = FIN is_subject_of = ROOT } }
+						annex_country = { target = FIN transfer_troops = yes } 
+						FIN = { every_unit_leader = { set_nationality = puppet_state } }
+					}
+					if = {
+						limit = { any_country = { original_tag = ICE is_subject_of = ROOT } }
+						annex_country = { target = ICE transfer_troops = yes } 
+					}
 				}
 			}
 		}
@@ -567,9 +558,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -628,9 +617,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -686,9 +673,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -757,9 +742,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -839,9 +822,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -888,9 +869,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -956,9 +935,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1034,9 +1011,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1122,14 +1097,13 @@ formable_puppets = {
 			any_country = { original_tag = ETH is_subject_of = ROOT }
 			any_country = { original_tag = SOM is_subject_of = ROOT }
 			any_country = { original_tag = ERI is_subject_of = ROOT }
+			any_country = { original_tag = SUD is_subject_of = ROOT }
 			NOT = { has_government = communism }
 		}
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1138,6 +1112,7 @@ formable_puppets = {
 					original_tag = SOM
 					original_tag = DJI
 					original_tag = ERI
+					original_tag = SUD
 				}
 				is_subject_of = ROOT
 			}
@@ -1159,14 +1134,23 @@ formable_puppets = {
 								is_core_of = DJI
 								is_core_of = ERI
 								is_core_of = KEN
+								is_core_of = SUD
 							}
 						}
 						add_core_of = PREV
 					}
 
 					add_state_core = 549
-					annex_country = { target = SOM transfer_troops = yes } 
-					annex_country = { target = ERI transfer_troops = yes } 
+					annex_country = { target = SOM transfer_troops = yes }
+					annex_country = { target = ERI transfer_troops = yes }
+					if = {
+						limit = { any_country = { original_tag = DJI is_subject_of = ROOT } }
+						annex_country = { target = DJI transfer_troops = yes } 
+					}
+					if = {
+						limit = { any_country = { original_tag = SUD is_subject_of = ROOT } }
+						annex_country = { target = SUD transfer_troops = yes } 
+					}
 					set_cosmetic_tag = EA_Puppet
 				}
 			}
@@ -1192,9 +1176,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1276,9 +1258,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1340,9 +1320,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1410,9 +1388,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1477,9 +1453,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1544,9 +1518,7 @@ formable_puppets = {
 
 		fire_only_once = yes
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			any_country = {
@@ -1562,7 +1534,7 @@ formable_puppets = {
 		}
 
 		complete_effect = {
-			custom_effect_tooltip = ASP_tooltip
+			custom_effect_tooltip = IUP_tooltip
 			hidden_effect = {
 				every_country = {
 					limit = {
@@ -1593,6 +1565,80 @@ formable_puppets = {
 			}
 		}
 	}
+	create_british_west_indies_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = BLZ is_subject_of = ROOT }
+			any_country = { original_tag = BAH is_subject_of = ROOT }
+			any_country = { original_tag = JAM is_subject_of = ROOT }
+			any_country = { original_tag = TRI is_subject_of = ROOT }
+			any_country = { original_tag = BAS is_subject_of = ROOT }
+			any_country = { original_tag = GYA is_subject_of = ROOT }
+		}
+		
+		allowed = {
+			OR = {
+				original_tag = ENG
+				original_tag = CAN
+				original_tag = AST
+				original_tag = NZL
+				original_tag = SAF
+				original_tag = RAJ
+			}
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = { factor = 1 }
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = BLZ
+					original_tag = BAH
+					original_tag = JAM
+					original_tag = TRI
+					original_tag = BAS
+					original_tag = GYA
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = BCP_tooltip
+			hidden_effect = {
+				every_country = {
+					limit = {
+						original_tag = JAM
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = BLZ
+								is_core_of = BAH
+								is_core_of = TRI
+								is_core_of = BAS
+								is_core_of = GYA
+							}
+						}
+						add_core_of = PREV
+					}
+
+					annex_country = { target = BLZ transfer_troops = yes }
+					annex_country = { target = BAH transfer_troops = yes }
+					annex_country = { target = TRI transfer_troops = yes }
+					annex_country = { target = BAS transfer_troops = yes }
+					annex_country = { target = GYA transfer_troops = yes }
+					set_cosmetic_tag = BC_Puppet
+				}
+			}
+		}
+	}
 	reset_cosmetic_tag_USA_GER = {
 
 		icon = generic_form_nation
@@ -1601,9 +1647,7 @@ formable_puppets = {
 			
 		}
 
-		ai_will_do = {
-			factor = 1
-		}
+		ai_will_do = { factor = 1 }
 
 		visible = {
 			has_country_flag = reset_cosmetic_tag_USA_GER

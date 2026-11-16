@@ -1,4 +1,4 @@
-version="1.12.3"
+version="2"
 picture={
 	"thumbnail.png"
 }
@@ -8,5 +8,5 @@ tags={
 	"Alternative History"
 }
 name="Formable Puppets"
-supported_version="1.12.*"
+supported_version="1.16.*"
 remote_file_id="2160060343"
