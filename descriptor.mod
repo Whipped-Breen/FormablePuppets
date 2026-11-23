@@ -1,7 +1,4 @@
 version="2"
-picture={
-	"thumbnail.png"
-}
 tags={
 	"Gameplay"
 	"Map"
