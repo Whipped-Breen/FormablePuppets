@@ -134,29 +134,20 @@ set_stability = 0.75
 	}
 }
 
+set_party_name = { ideology = neutrality long_name = PSA_fascism_party name = PSA_fascism_party }
+
 set_politics = {
 	ruling_party = fascism
 	last_election = "1936.1.1"
 	election_frequency = 48
 	elections_allowed = no
-
 }
+
 set_popularities = {
-	democratic = 35
-	fascism = 60
-	communism = 5
+	democratic = 100
 }
 
-add_ideas = {
-}
-
-create_country_leader = {
-	name = "Naruhiko Higashikuni"
-	desc = "POLITICS_NARUHIKO_HIGASHIKUNI_DESC"
-	picture = "gfx/leaders/JAP/Portrait_Japan_Naruhiko_Higashikuni.dds"
-	expire = "1965.1.1"
-	ideology = fascism_ideology
-	traits = {
-		warrior_code
-	}
-}
+recruit_character = PSA_naruhiko_higashikuni
+recruit_character = PSA_earl_warren
+recruit_character = PSA_jerome_seward
+recruit_character = PSA_hinchie_armistead

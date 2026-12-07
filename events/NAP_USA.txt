@@ -1,162 +1,208 @@
-add_namespace = fpn
+add_namespace = NAP_american_surrender
 
+#The Tiergartenstraße Conference
 country_event = {
-	id = fpn.1
-	title = fpn.1.t
-	desc = fpn.1.d
+	id = NAP_american_surrender.1
+	title = NAP_american_surrender.1.t
+	desc = NAP_american_surrender.1.d
 	picture = GFX_report_event_generic_sign_treaty2
 
 	fire_only_once = yes
 
 	trigger = {
+		#A democratic faction leader whose faction holds at least one German core state while SOV holds another can get this.
+		has_war_with = GER
 		USA = {
-			surrender_progress > 0.8
+			surrender_progress > 0.4
+			has_government = democratic
 		}
-		GER = {
+		is_faction_leader = yes
+		any_state = {
+			is_core_of = GER
+			controller = {
+				is_in_faction_with = ROOT
+			}
+		}
+		has_government = fascism
+		NOT = {
+			tag = JAP
+		}
+		NOT = {
+			has_war_with = JAP
+		}
+		JAP = {
+			is_faction_leader = yes
 			has_war_with = USA
 		}
+		NOT = {
+			has_global_flag = had_tiergartenstrasze_conference
+		}
+		NOT = {
+			any_state = {
+				is_core_of = USA
+				controller = {
+					NOT = {
+						tag = USA
+					}
+					is_in_faction = yes
+					NOT = {
+						OR = {
+							is_in_faction_with = ROOT
+							is_in_faction_with = JAP
+						}
+					}
+				}
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 8
+	}
+
+	immediate = {
+		set_global_flag = had_tiergartenstrasze_conference
+		JAP = {
+			save_event_target_as = tiergartenstrasze_partner
+		}
+		ROOT = {
+			save_event_target_as = tiergartenstrasze_origin
+			set_country_flag = tiergartenstrasze_signatory_faction_leader
+		}
 	}
 
 	option = {
-		name = fpn.1.a
+		name = NAP_american_surrender.1.a
 		ai_chance = {
-			base = 1
+			factor = 10
 		}
-		PSA = {
-			add_state_core = 386
-			add_state_core = 385
-			add_state_core = 377
-			add_state_core = 379
-			add_state_core = 378
-			add_state_core = 463
-			add_state_core = 471
-			add_state_core = 739
-			add_state_core = 340
-			add_state_core = 473
-			add_state_core = 740
-			add_state_core = 484
-			add_state_claim = 483
-			
-			set_state_controller = 386
-			set_state_controller = 385
-			set_state_controller = 377
-			set_state_controller = 379
-			set_state_controller = 463
-			set_state_controller = 471
-			set_state_controller = 739
-			set_state_controller = 340
-			set_state_controller = 473
-			set_state_controller = 740
-			set_state_controller = 484
-			set_state_controller = 483
-			set_state_controller = 629
-
-			transfer_state = 378
+		hidden_effect = {
+			event_target:tiergartenstrasze_partner = {
+				country_event = { days = 1 id = NAP_american_surrender.2 }
+			}
 		}
-		
-		JAP = { set_autonomy = { target = PSA autonomy_state = autonomy_wtt_imperial_protectorate } }
-		
-		RSA = {
-			add_state_core = 388
-			add_state_core = 381
-			add_state_core = 382
-			add_state_core = 377
-			add_state_core = 380
-			add_state_core = 387
-			add_state_core = 470
-			add_state_core = 469
-			add_state_core = 472
-			add_state_core = 376
-			add_state_core = 482
-			add_state_core = 481
-			
-			transfer_state = 388
-			transfer_state = 381
-			transfer_state = 382
-			transfer_state = 380
-			transfer_state = 387
-			transfer_state = 470
-			transfer_state = 469
-			transfer_state = 472
-			transfer_state = 376
-#			transfer_state = 482
-#			transfer_state = 481
-		}
-		AMC = {
-			add_state_core = 306
-			add_state_core = 486
-			add_state_core = 495
-			add_state_core = 280
-		}
-		CDL = {
-			add_state_core = 508
-			add_state_core = 509
-			add_state_core = 511
-		}
-	}
-	
-	option = {
-		name = fpn.1.b
-		ai_chance = {
-			base = 0
+	#	custom_effect_tooltip = tiergartenstrasze_division_tt
+		event_target:tiergartenstrasze_partner = {
+			custom_effect_tooltip = needs_approval
 		}
 	}
 }
+
+#Tiergartenstraße Conference Follow-up
 country_event = {
-	id = fpn.2
-	title = fpn.2.t
-	desc = fpn.2.d
+	id = NAP_american_surrender.2
+	title = NAP_american_surrender.2.t
+	desc = NAP_american_surrender.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = NAP_american_surrender.2.a
+	#	custom_effect_tooltip = tiergartenstrasze_division_tt
+		388 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+		387 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+		381 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+		380 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+		382 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+	#	379 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+		377 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+		376 = { set_state_flag = tiergartenstrasze_rsa add_core_of = RSA }
+
+		473 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+		740 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+		386 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+		385 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+		379 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+		378 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+		484 = { set_state_flag = tiergartenstrasze_psa add_core_of = PSA }
+
+		set_global_flag = tiergartenstrasze_agreed_flag 
+	}
+
+	option = {
+		name = NAP_american_surrender.2.b
+		ai_chance = {
+			factor = 0
+		}
+		hidden_effect = {
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = PSA
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NAP_american_surrender.3
+	title = NAP_american_surrender.3.t
+	desc = NAP_american_surrender.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = NAP_american_surrender.3.a
+	}
+}
+
+#rename Washington, D.C.
+country_event = {
+	id = NAP_american_surrender.4
+	title = NAP_american_surrender.4.t
+	desc = NAP_american_surrender.4.desc
 	picture = GFX_report_event_german_reichstag_gathering
 
 	fire_only_once = yes
 
 	trigger = {
 		tag = GER
-		USA = {
-			is_subject_of = GER
-		}
 		GER = {
 			has_government = fascism
 		}
-	}
-
-	option = { 
-		name = fpn.2.a
-		ai_chance = {
-			base = 1
+		361 = {
+			OWNER = {
+				OR = {
+					tag = GER
+					is_subject_of = GER
+				}
+			}
 		}
-		set_province_name = { id = 3957 name = "Hitlerburg"}
-		USA = { add_stability = -0.05 }
 	}
 
-	option = {
-		name = fpn.2.b
+	option = { #a great idea!
+		name = NAP_american_surrender.4.a
+		ai_chance = {
+			base = 100
+		}
+		set_province_name = { id = 3957 name = "Astor"}
+		set_global_flag = GER_DC_renamed
+		361 = {
+			OWNER = {
+				if = {
+					limit = {
+						OR = {
+							original_tag = USA
+							original_tag = CSA
+						}
+					}
+					add_war_support = -0.05
+				}
+			}
+		}
+	}
+
+	option = { #rather not
+		name = NAP_american_surrender.4.b
 		ai_chance = {
 			base = 0
 		}
-		add_stability = -0.05 
+		add_stability = -0.05
 	}
-}
-country_event = {
-	id = fpn.3
-	title = fpn.3.t
-	desc = fpn.3.d
-	picture = GFX_report_event_generic_sign_treaty2
 
-	fire_only_once = yes
-	
-	hidden = yes
-	
-#	trigger = {
-#		BRA = {
-#			surrender_progress > 0.6
-#		}
-#		GER = {
-#			has_war_with = BRA
-#		}
-#	}
-
-	immediate = {
-		
-	}
 }

@@ -1,14 +1,5 @@
 #reload countrycolors
 
-CDL = {
-	color = rgb { 159 14 199 }
-	color_ui = rgb { 2 15 188 }
-}
-AMC = {
-	color = rgb { 0 225 8 }
-	color_ui = rgb { 255 255 122 }
-}
-
 RSA = {
 	color = rgb { 170 170 170 }
 	color_ui = rgb { 87 160 255 }
@@ -698,7 +689,7 @@ BAY = {
 	color = rgb { 233  231  246 }
 	color_ui = rgb { 233  231  246 }
 }
-MEK = {
+VGE = {
 	color = rgb { 186 245 86 }
 	color_ui = rgb { 186 245 86 }
 }

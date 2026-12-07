@@ -5,8 +5,8 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			CAN = { is_puppet_of = ROOT }
-			USA = { is_puppet_of = ROOT }
+			any_country = { original_tag = CAN is_subject_of = ROOT }
+			any_country = { original_tag = USA is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -23,31 +23,37 @@ formable_puppets = {
 				}
 				is_subject_of = ROOT
 			}
+			NOT = { tag = ENG }
 		}
 
 		complete_effect = {
 			custom_effect_tooltip = NAP_tooltip
 			hidden_effect = {
-				101 = { add_core_of = USA }
-				730 = { add_core_of = USA }
-				696 = { add_core_of = USA }
-				463 = { add_core_of = USA }
-				USA = { 
-					set_cosmetic_tag = NAP_Puppet
-					set_capital = 358
-					
-					annex_country = { target = CAN transfer_troops = yes } 
-				}
-				every_state = {
+				every_country = {
 					limit = {
-						is_core_of = CAN
+						original_tag = USA
+						is_subject_of = ROOT
 					}
-					add_core_of = USA
-				}
-				CAN = {
-					every_unit_leader = {
-					set_nationality = USA
+
+					every_state = {
+						limit = {
+							is_core_of = CAN
+						}
+						add_core_of = PREV
 					}
+
+					set_cosmetic_tag = NA_Puppet
+				#	set_capital = { state = 358 }
+
+					
+					annex_country = { target = CAN transfer_troops = yes }
+
+					add_state_core = 101
+					add_state_core = 730
+					add_state_core = 696
+					add_state_core = 463
+					set_temp_variable = { puppet_state = this }
+					CAN = { every_unit_leader = { set_nationality = puppet_state } }
 				}
 			}
 		}
@@ -57,9 +63,9 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			CAM = { is_puppet_of = ROOT }
-			LAO = { is_puppet_of = ROOT }
-			VIN = { is_puppet_of = ROOT }
+			any_country = { original_tag = VIN is_subject_of = ROOT }
+			any_country = { original_tag = LAO is_subject_of = ROOT }
+			any_country = { original_tag = CAM is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -82,31 +88,26 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = ICP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = VIN
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = ICP_Puppet
-				289 = { add_core_of = VIN }
-				}
-				VIN = { 
+				every_country = {
+					limit = {
+						original_tag = VIN
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = CAM
+								is_core_of = LAO
+								state = 868
+							}
+						}
+						add_core_of = VIN
+					}
+
 					annex_country = { target = CAM transfer_troops = yes } 
-					}
-				VIN = { 
 					annex_country = { target = LAO transfer_troops = yes } 
-					}
-				every_state = {
-					limit = {
-						is_core_of = CAM
-					}
-					add_core_of = VIN
-				}
-				every_state = {
-					limit = {
-						is_core_of = LAO
-					}
-					add_core_of = VIN
+					set_cosmetic_tag = IC_Puppet
 				}
 			}
 		}
@@ -116,8 +117,8 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			MAL = { is_puppet_of = ROOT }
-			INS = { is_puppet_of = ROOT }
+			any_country = { original_tag = INS is_subject_of = ROOT }
+			any_country = { original_tag = MAL is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -139,35 +140,59 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = IIP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = INS
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = IIP_Puppet
-				721 = { add_core_of = INS }
-				724 = { add_core_of = INS }
-				}
-				INS = { 
-					annex_country = { target = MAL transfer_troops = yes } 
-					}
-				every_state = {
+				if = {
 					limit = {
-						is_core_of = MAL
+						original_tag = ENG
 					}
-					add_core_of = INS
-				}
-				every_state = {
-					limit = {
-						is_core_of = PNG
+					every_country = {
+						limit = {
+							original_tag = MAL
+							is_subject_of = ROOT
+						}
+
+						every_state = {
+							limit = {
+								OR = {
+									is_core_of = INS
+									is_core_of = PNG
+								}	
+							}
+							add_core_of = MAL
+						}
+
+						annex_country = { target = INS transfer_troops = yes } 
+						set_cosmetic_tag = II_Puppet
+						add_state_core = 721
+						add_state_core = 724
+						set_temp_variable = { puppet_state = this }
+						INS = { every_unit_leader = { set_nationality = puppet_state } }
 					}
-					add_core_of = INS
 				}
-				MAL = {
-					every_unit_leader = {
-					set_nationality = INS
+				else = {
+					every_country = {
+						limit = {
+							original_tag = INS
+							is_subject_of = ROOT
+						}
+
+						every_state = {
+							limit = {
+								OR = {
+									is_core_of = MAL
+									is_core_of = PNG
+								}	
+							}
+							add_core_of = INS
+						}
+						
+						annex_country = { target = MAL transfer_troops = yes } 
+						set_cosmetic_tag = II_Puppet
+						add_state_core = 721
+						add_state_core = 724
+						set_temp_variable = { puppet_state = this }
+						MAL = { every_unit_leader = { set_nationality = puppet_state } }
 					}
-				}
+				}	
 			}
 		}
 	}
@@ -176,16 +201,16 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			MEX = { is_puppet_of = ROOT }
-			GUA = { is_puppet_of = ROOT }
-			ELS = { is_puppet_of = ROOT }
-			HON = { is_puppet_of = ROOT }
-			NIC = { is_puppet_of = ROOT }
-			COS = { is_puppet_of = ROOT }
-			"PAN" = { is_puppet_of = ROOT }
-			CUB = { is_puppet_of = ROOT }
-			HAI = { is_puppet_of = ROOT }
-			DOM = { is_puppet_of = ROOT }
+			any_country = { original_tag = MEX is_subject_of = ROOT }
+			any_country = { original_tag = GUA is_subject_of = ROOT }
+			any_country = { original_tag = ELS is_subject_of = ROOT }
+			any_country = { original_tag = HON is_subject_of = ROOT }
+			any_country = { original_tag = NIC is_subject_of = ROOT }
+			any_country = { original_tag = COS is_subject_of = ROOT }
+			any_country = { original_tag = PAN is_subject_of = ROOT }
+			any_country = { original_tag = CUB is_subject_of = ROOT }
+			any_country = { original_tag = HAI is_subject_of = ROOT }
+			any_country = { original_tag = DOM is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -210,159 +235,37 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = MAP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = MEX
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = MAP_Puppet
-				}
-				MEX = { 
+				every_country = {
+					limit = {
+						original_tag = MEX
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = GUA
+								is_core_of = ELS
+								is_core_of = HON
+								is_core_of = NIC
+								is_core_of = COS
+								is_core_of = PAN
+								is_core_of = CUB
+								is_core_of = HAI
+								is_core_of = DOM
+							}	
+						}
+						add_core_of = PREV
+					}
 					annex_country = { target = GUA transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = ELS transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = HON transfer_troops = yes } 
-				}
-				MEX = { 
-					annex_country = { target = NIC transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = COS transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = PAN transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = CUB transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = HAI transfer_troops = yes } 
-				}
-				MEX = { 
 					annex_country = { target = DOM transfer_troops = yes } 
-				}
-				MEX = { 
-					annex_country = { target = BLZ transfer_troops = yes } 
-				}
-				MEX = { 
-					annex_country = { target = BAH transfer_troops = yes } 
-				}
-				MEX = { 
-					annex_country = { target = PUE transfer_troops = yes } 
-				}
-				MEX = { 
-					annex_country = { target = GDL transfer_troops = yes } 
-				}
-				MEX = { 
-					annex_country = { target = BAS transfer_troops = yes } 
-				}
-				every_state = {
-					limit = {
-						is_core_of = GUA
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = ELS
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = HON
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = NIC
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = COS
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = PAN
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = CUB
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = HAI
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = DOM
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = BLZ
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = JAM
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = BAH
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = PUE
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = GDL
-					}
-					add_core_of = MEX
-				}
-				every_state = {
-					limit = {
-						is_core_of = BSA
-					}
-					add_core_of = MEX
-				}
-				CUB = {
-					every_unit_leader = {
-					set_nationality = MEX
-					}
-				}
-				HON = {
-					every_unit_leader = {
-					set_nationality = MEX
-					}
-				}
-				PAN = {
-					every_unit_leader = {
-					set_nationality = MEX
-					}
+					set_cosmetic_tag = MA_Puppet
 				}
 			}
 		}
@@ -372,9 +275,9 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			EST = { is_puppet_of = ROOT }
-			LAT = { is_puppet_of = ROOT }
-			LIT = { is_puppet_of = ROOT }
+			any_country = { original_tag = EST is_subject_of = ROOT }
+			any_country = { original_tag = LAT is_subject_of = ROOT }
+			any_country = { original_tag = LIT is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -397,41 +300,27 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = BLP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = LIT
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = BLP_Puppet
-				set_capital = 12
-				}
-				LIT = { 
+				every_country = {
+					limit = {
+						original_tag = LAT
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = LIT
+								is_core_of = EST
+							}	
+						}
+						add_core_of = PREV
+					}
+					annex_country = { target = LIT transfer_troops = yes } 
 					annex_country = { target = EST transfer_troops = yes } 
-					}
-				LIT = { 
-					annex_country = { target = LAT transfer_troops = yes } 
-					}
-				every_state = {
-					limit = {
-						is_core_of = EST
-					}
-					add_core_of = LIT
-				}
-				every_state = {
-					limit = {
-						is_core_of = LAT
-					}
-					add_core_of = LIT
-				}
-				EST = {
-					every_unit_leader = {
-					set_nationality = LIT
-					}
-				}
-				LAT = {
-					every_unit_leader = {
-					set_nationality = LIT
-					}
+					set_cosmetic_tag = BL_Puppet
+					set_temp_variable = { puppet_state = this }
+					LIT = { every_unit_leader = { set_nationality = puppet_state } }
+					EST = { every_unit_leader = { set_nationality = puppet_state } }
 				}
 			}
 		}
@@ -441,9 +330,9 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			HOL = { is_puppet_of = ROOT }
-			BEL = { is_puppet_of = ROOT }
-			LUX = { is_puppet_of = ROOT }
+			any_country = { original_tag = HOL is_subject_of = ROOT }
+			any_country = { original_tag = BEL is_subject_of = ROOT }
+			any_country = { original_tag = LUX is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -466,41 +355,27 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = LCP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = HOL
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = LCP_Puppet
-				set_capital = 6
-				}
-				HOL = { 
+				every_country = {
+					limit = {
+						original_tag = HOL
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = BEL
+								is_core_of = LUX
+							}	
+						}
+						add_core_of = PREV
+					}
 					annex_country = { target = BEL transfer_troops = yes } 
-					}
-				HOL = { 
 					annex_country = { target = LUX transfer_troops = yes } 
-					}
-				every_state = {
-					limit = {
-						is_core_of = BEL
-					}
-					add_core_of = HOL
-				}
-				every_state = {
-					limit = {
-						is_core_of = LUX
-					}
-					add_core_of = HOL
-				}
-				BEL = {
-					every_unit_leader = {
-					set_nationality = HOL
-					}
-				}
-				LUX = {
-					every_unit_leader = {
-					set_nationality = HOL
-					}
+					set_cosmetic_tag = LC_Puppet
+					set_temp_variable = { puppet_state = this }
+					BEL = { every_unit_leader = { set_nationality = puppet_state } }
+					LUX = { every_unit_leader = { set_nationality = puppet_state } }
 				}
 			}
 		}
@@ -510,11 +385,11 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			KAZ = { is_puppet_of = ROOT }
-			KYR = { is_puppet_of = ROOT }
-			TAJ = { is_puppet_of = ROOT }
-			TMS = { is_puppet_of = ROOT }
-			UZB = { is_puppet_of = ROOT }
+			any_country = { original_tag = KAZ is_subject_of = ROOT }
+			any_country = { original_tag = KYR is_subject_of = ROOT }
+			any_country = { original_tag = TAJ is_subject_of = ROOT }
+			any_country = { original_tag = TMS is_subject_of = ROOT }
+			any_country = { original_tag = UZB is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -539,48 +414,84 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = CAP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = KAZ
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = CAP_Puppet
-				}
-				KAZ = { 
+				every_country = {
+					limit = {
+						original_tag = KAZ
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = KYR
+								is_core_of = TAJ
+								is_core_of = TMS
+								is_core_of = UZB
+							}	
+						}
+						add_core_of = PREV
+					}
 					annex_country = { target = KYR transfer_troops = yes } 
-					}
-				KAZ = { 
 					annex_country = { target = TAJ transfer_troops = yes } 
-					}
-				KAZ = { 
 					annex_country = { target = TMS transfer_troops = yes } 
-					}
-				KAZ = { 
 					annex_country = { target = UZB transfer_troops = yes } 
-					}
-				every_state = {
-					limit = {
-						is_core_of = KYR
-					}
-					add_core_of = KAZ
+					set_cosmetic_tag = CA_Puppet
 				}
-				every_state = {
-					limit = {
-						is_core_of = TAJ
-					}
-					add_core_of = KAZ
+			}
+		}
+	}
+	create_bukharan_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = KYR is_subject_of = ROOT }
+			any_country = { original_tag = BUK is_subject_of = ROOT }
+			any_country = { original_tag = TMS is_subject_of = ROOT }
+			any_country = { original_tag = UZB is_subject_of = ROOT }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = KYR
+					original_tag = BUK
+					original_tag = TMS
+					original_tag = UZB
 				}
-				every_state = {
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = BKP_tooltip
+			hidden_effect = {
+				every_country = {
 					limit = {
-						is_core_of = TMS
+						original_tag = BUK
+						is_subject_of = ROOT
 					}
-					add_core_of = KAZ
-				}
-				every_state = {
-					limit = {
-						is_core_of = UZB
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = KYR
+								is_core_of = UZB
+								is_core_of = TMS
+							}	
+						}
+						add_core_of = PREV
 					}
-					add_core_of = KAZ
+					annex_country = { target = KYR transfer_troops = yes } 
+					annex_country = { target = UZB transfer_troops = yes } 
+					annex_country = { target = TMS transfer_troops = yes } 
+					set_cosmetic_tag = BK_Puppet
 				}
 			}
 		}
@@ -590,9 +501,9 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			SWE = { is_puppet_of = ROOT }
-			DEN = { is_puppet_of = ROOT }
-			NOR = { is_puppet_of = ROOT }
+			any_country = { original_tag = SWE is_subject_of = ROOT }
+			any_country = { original_tag = DEN is_subject_of = ROOT }
+			any_country = { original_tag = NOR is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -615,47 +526,28 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = SCP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = SWE
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = SCP_Puppet
-				set_capital = 110
-				}
-				SWE = { 
+				every_country = {
+					limit = {
+						original_tag = NOR
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = DEN
+								is_core_of = SWE
+								is_core_of = ICE
+							}	
+						}
+						add_core_of = PREV
+					}
 					annex_country = { target = DEN transfer_troops = yes } 
-					}
-				SWE = { 
 					annex_country = { target = NOR transfer_troops = yes } 
-					}
-				every_state = {
-					limit = {
-						is_core_of = DEN
-					}
-					add_core_of = SWE
-				}
-				every_state = {
-					limit = {
-						is_core_of = NOR
-					}
-					add_core_of = SWE
-				}
-				every_state = {
-					limit = {
-						is_core_of = ICE
-					}
-					add_core_of = SWE
-				}
-				DEN = {
-					every_unit_leader = {
-					set_nationality = SWE
-					}
-				}
-				NOR = {
-					every_unit_leader = {
-					set_nationality = SWE
-					}
+					set_cosmetic_tag = SC_Puppet
+					set_temp_variable = { puppet_state = this }
+					DEN = { every_unit_leader = { set_nationality = puppet_state } }
+					SWE = { every_unit_leader = { set_nationality = puppet_state } }
 				}
 			}
 		}
@@ -665,12 +557,12 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			SAU = { is_puppet_of = ROOT }
-			OMA = { is_puppet_of = ROOT }
-			YEM = { is_puppet_of = ROOT }
-			KUW = { is_puppet_of = ROOT }
-			QAT = { is_puppet_of = ROOT }
-			UAE = { is_puppet_of = ROOT }
+			any_country = { original_tag = SAU is_subject_of = ROOT }
+			any_country = { original_tag = OMA is_subject_of = ROOT }
+			any_country = { original_tag = YEM is_subject_of = ROOT }
+			any_country = { original_tag = KUW is_subject_of = ROOT }
+			any_country = { original_tag = QAT is_subject_of = ROOT }
+			any_country = { original_tag = UAE is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -696,59 +588,30 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = ARP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = SAU
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = ARP_Puppet
-				675 = { add_core_of = SAU }
-				455 = { add_core_of = SAU }
-				}
-				SAU = { 
+				every_country = {
+					limit = {
+						original_tag = SAU
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = OMA
+								is_core_of = YEM
+								is_core_of = KUW
+								is_core_of = QAT
+								is_core_of = UAE
+							}	
+						}
+						add_core_of = PREV
+					}
 					annex_country = { target = OMA transfer_troops = yes } 
-					}
-				SAU = { 
 					annex_country = { target = YEM transfer_troops = yes } 
-					}
-				SAU = { 
 					annex_country = { target = KUW transfer_troops = yes } 
-					}
-				SAU = { 
 					annex_country = { target = QAT transfer_troops = yes } 
-					}
-				SAU = { 
 					annex_country = { target = UAE transfer_troops = yes } 
-					}
-				every_state = {
-					limit = {
-						is_core_of = OMA 
-					}
-					add_core_of = SAU 
-				}
-				every_state = {
-					limit = {
-						is_core_of = YEM 
-					}
-					add_core_of = SAU 
-				}
-				every_state = {
-					limit = {
-						is_core_of = KUW 
-					}
-					add_core_of = SAU 
-				}
-				every_state = {
-					limit = {
-						is_core_of = QAT
-					}
-					add_core_of = SAU 
-				}
-				every_state = {
-					limit = {
-						is_core_of = UAE
-					}
-					add_core_of = SAU 
+					set_cosmetic_tag = AR_Puppet
 				}
 			}
 		}
@@ -758,9 +621,9 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			TIB = { is_puppet_of = ROOT }
-			BHU = { is_puppet_of = ROOT }
-			NEP = { is_puppet_of = ROOT }
+			any_country = { original_tag = TIB is_subject_of = ROOT }
+			any_country = { original_tag = BHU is_subject_of = ROOT }
+			any_country = { original_tag = NEP is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -783,37 +646,28 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = HYP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = TIB
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = HYP_Puppet
-				441 = { add_core_of = TIB }
-				787 = { add_core_of = TIB }
-				}
-				TIB = { 
+				every_country = {
+					limit = {
+						original_tag = TIB
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = BHU
+								is_core_of = NEP
+							}	
+						}
+						add_core_of = PREV
+					}
+					add_state_core = 441
+					add_state_core = 787
 					annex_country = { target = BHU transfer_troops = yes } 
-				}
-				TIB = { 
 					annex_country = { target = NEP transfer_troops = yes } 
-				}
-				every_state = {
-					limit = {
-						is_core_of = BUH
-					}
-					add_core_of = TIB
-				}
-				every_state = {
-					limit = {
-						is_core_of = NEP
-					}
-					add_core_of = TIB
-				}
-				NEP = {
-					every_unit_leader = {
-					set_nationality = TIB
-					}
+					set_cosmetic_tag = HY_Puppet
+					set_temp_variable = { puppet_state = this }
+					NEP = { every_unit_leader = { set_nationality = puppet_state } }
 				}
 			}
 		}
@@ -823,10 +677,11 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			YUG = { is_puppet_of = ROOT }
-			BUL = { is_puppet_of = ROOT }
-			ROM = { is_puppet_of = ROOT }
-			ALB = { is_puppet_of = ROOT }
+			any_country = { original_tag = YUG is_subject_of = ROOT }
+			any_country = { original_tag = BUL is_subject_of = ROOT }
+			any_country = { original_tag = ROM is_subject_of = ROOT }
+			any_country = { original_tag = ALB is_subject_of = ROOT }
+			any_country = { original_tag = GRE is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -842,6 +697,7 @@ formable_puppets = {
 					original_tag = BUL
 					original_tag = ROM
 					original_tag = ALB
+					original_tag = GRE
 				}
 				is_subject_of = ROOT
 			}
@@ -850,62 +706,34 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = BAP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = YUG
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = BAP_Puppet
-				163  = { add_core_of = YUG }
-				}
-				YUG = { 
+				every_country = {
+					limit = {
+						original_tag = YUG
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = BUL
+								is_core_of = ROM
+								is_core_of = ALB
+								is_core_of = GRE
+								is_core_of = CRO
+							}	
+						}
+						add_core_of = PREV
+					}
+					add_state_core = 163
 					annex_country = { target = BUL transfer_troops = yes } 
-				}
-				YUG = { 
 					annex_country = { target = ROM transfer_troops = yes } 
-				}
-				YUG = { 
 					annex_country = { target = ALB transfer_troops = yes } 
-				}
-				every_state = {
-					limit = {
-						is_core_of = BUL
-					}
-					add_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = GRE
-					}
-					add_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = CRO
-					}
-					add_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = ROM
-					}
-					add_core_of = YUG
-				}
-				every_state = {
-					limit = {
-						is_core_of = ALB
-					}
-					add_core_of = YUG
-				}
-				BUL = {
-					every_unit_leader = {
-					set_nationality = YUG
-					}
-				}
-				ROM = {
-					every_unit_leader = {
-					set_nationality = YUG
-					}
+					annex_country = { target = GRE transfer_troops = yes } 
+					set_cosmetic_tag = BA_Puppet
+					set_temp_variable = { puppet_state = this }
+					BUL = { every_unit_leader = { set_nationality = puppet_state } }
+					ROM = { every_unit_leader = { set_nationality = puppet_state } }
+					GRE = { every_unit_leader = { set_nationality = puppet_state } }
 				}
 			}
 		}
@@ -915,16 +743,16 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			BRA = { is_puppet_of = ROOT }
-			COL = { is_puppet_of = ROOT }
-			ARG = { is_puppet_of = ROOT }
-			VEN = { is_puppet_of = ROOT }
-			BOL = { is_puppet_of = ROOT }
-			CHL = { is_puppet_of = ROOT }
-			ECU = { is_puppet_of = ROOT }
-			PAR = { is_puppet_of = ROOT }
-			PRU = { is_puppet_of = ROOT }
-			URG = { is_puppet_of = ROOT }
+			any_country = { original_tag = BRA is_subject_of = ROOT }
+			any_country = { original_tag = COL is_subject_of = ROOT }
+			any_country = { original_tag = ARG is_subject_of = ROOT }
+			any_country = { original_tag = VEN is_subject_of = ROOT }
+			any_country = { original_tag = BOL is_subject_of = ROOT }
+			any_country = { original_tag = CHL is_subject_of = ROOT }
+			any_country = { original_tag = ECU is_subject_of = ROOT }
+			any_country = { original_tag = PAR is_subject_of = ROOT }
+			any_country = { original_tag = PRU is_subject_of = ROOT }
+			any_country = { original_tag = URG is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -954,113 +782,334 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = SAP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = BRA
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = SAP_Puppet
-				695 = { add_core_of = BRA }
-				691 = { add_core_of = BRA }
-				687 = { add_core_of = BRA }
-				309 = { add_core_of = BRA }
-				310 = { add_core_of = BRA }
-				}
-				BRA = { 
+				every_country = {
+					limit = {
+						original_tag = BRA
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = COL
+								is_core_of = ARG
+								is_core_of = VEN
+								is_core_of = BOL
+								is_core_of = CHL
+								is_core_of = ECU
+								is_core_of = PAR
+								is_core_of = PRU
+								is_core_of = URG
+							}	
+						}
+						add_core_of = PREV
+					}
+					add_state_core = 695
+					add_state_core = 691
+					add_state_core = 687
+					add_state_core = 309
+					add_state_core = 310
 					annex_country = { target = COL transfer_troops = yes } 
-				}
-				BRA = { 
 					annex_country = { target = ARG transfer_troops = yes } 
-				}
-				BRA = { 
 					annex_country = { target = VEN transfer_troops = yes } 
-				}
-				BRA = { 
 					annex_country = { target = BOL transfer_troops = yes } 
-				}
-				BRA = { 
-					annex_country = { target = CHL transfer_troops = yes } 
-				}
-				BRA = { 
-					annex_country = { target = ECU transfer_troops = yes } 
-				}
-				BRA = { 
+					annex_country = { target = CHL transfer_troops = yes }  
+					annex_country = { target = ECU transfer_troops = yes }  
 					annex_country = { target = PAR transfer_troops = yes } 
-				}
-				BRA = { 
 					annex_country = { target = PRU transfer_troops = yes } 
-				}
-				BRA = { 
 					annex_country = { target = URG transfer_troops = yes } 
-				}				
-				every_state = {
+					set_cosmetic_tag = SA_Puppet
+					set_temp_variable = { puppet_state = this }
+					ARG = { every_unit_leader = { set_nationality = puppet_state } }
+					COL = { every_unit_leader = { set_nationality = puppet_state } }
+					VEN = { every_unit_leader = { set_nationality = puppet_state } }
+					PRU = { every_unit_leader = { set_nationality = puppet_state } }
+				}
+			}
+		}
+	}
+	create_iberia_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = SPR is_subject_of = ROOT }
+			any_country = { original_tag = POR is_subject_of = ROOT }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = SPR
+					original_tag = POR
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = IBP_tooltip
+			hidden_effect = {
+				every_country = {
 					limit = {
-						is_core_of = COL
+						original_tag = SPR
+						is_subject_of = ROOT
 					}
-					add_core_of = BRA
+
+					every_state = {
+						limit = {
+							is_core_of = POR
+						}
+						add_core_of = PREV
+					}
+					annex_country = { target = POR transfer_troops = yes } 
+					set_cosmetic_tag = IB_Puppet
+					set_temp_variable = { puppet_state = this }
+					POR = { every_unit_leader = { set_nationality = puppet_state } }
 				}
-				every_state = {
+			}
+		}
+	}
+	create_caucasus_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = GEO is_subject_of = ROOT }
+			any_country = { original_tag = ARM is_subject_of = ROOT }
+			any_country = { original_tag = AZR is_subject_of = ROOT }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = GEO
+					original_tag = ARM
+					original_tag = AZR
+					original_tag = KBK
+					original_tag = NOA
+					original_tag = CIN
+					original_tag = DAG
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = CRP_tooltip
+			hidden_effect = {
+				every_country = {
 					limit = {
-						is_core_of = ARG
+						original_tag = GEO
+						is_subject_of = ROOT
 					}
-					add_core_of = BRA
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = ARM
+								is_core_of = AZR
+								is_core_of = KBK
+								is_core_of = NOA
+								is_core_of = CIN
+								is_core_of = DAG
+							}
+						}
+						add_core_of = PREV
+					}
+					annex_country = { target = ARM transfer_troops = yes }
+					annex_country = { target = AZR transfer_troops = yes }
+					annex_country = { target = KBK transfer_troops = yes }
+					annex_country = { target = NOA transfer_troops = yes }
+					annex_country = { target = CIN transfer_troops = yes }
+					annex_country = { target = DAG transfer_troops = yes }
+					set_cosmetic_tag = CR_Puppet
 				}
-				every_state = {
+			}
+		}
+	}
+	create_south_african_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = SAF is_subject_of = ROOT }
+			any_country = { original_tag = ZIM is_subject_of = ROOT }
+			any_country = { original_tag = BOT is_subject_of = ROOT }
+			any_country = { original_tag = MZB is_subject_of = ROOT }
+			any_country = { original_tag = ANG is_subject_of = ROOT }
+			any_country = { original_tag = ZAM is_subject_of = ROOT }
+			any_country = { original_tag = MLW is_subject_of = ROOT }
+			NOT = { has_government = communism }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = SAF
+					original_tag = ZIM
+					original_tag = BOT
+					original_tag = MZB
+					original_tag = ANG
+					original_tag = ZAM
+					original_tag = MLW
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SFP_tooltip
+			hidden_effect = {
+				every_country = {
 					limit = {
-						is_core_of = VEN
+						original_tag = SAF
+						is_subject_of = ROOT
 					}
-					add_core_of = BRA
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = ZIM
+								is_core_of = BOT
+								is_core_of = MZB
+								is_core_of = ANG
+								is_core_of = ZAM
+								is_core_of = MLW
+								is_core_of = MAD
+							}
+						}
+						add_core_of = PREV
+					}
+					annex_country = { target = ZIM transfer_troops = yes }
+					annex_country = { target = BOT transfer_troops = yes }
+					annex_country = { target = MZB transfer_troops = yes }
+					annex_country = { target = ANG transfer_troops = yes }
+					annex_country = { target = ZAM transfer_troops = yes }
+					annex_country = { target = MLW transfer_troops = yes }
+					set_cosmetic_tag = AF_Puppet
 				}
-				every_state = {
+			}
+		}
+	}
+	create_west_african_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = WES is_subject_of = ROOT }
+			any_country = { original_tag = MRT is_subject_of = ROOT }
+			any_country = { original_tag = SEN is_subject_of = ROOT }
+			any_country = { original_tag = GAM is_subject_of = ROOT }
+			any_country = { original_tag = GNB is_subject_of = ROOT }
+			any_country = { original_tag = GNA is_subject_of = ROOT }
+			any_country = { original_tag = SIE is_subject_of = ROOT }
+			any_country = { original_tag = IVO is_subject_of = ROOT }
+			any_country = { original_tag = VOL is_subject_of = ROOT }
+			any_country = { original_tag = GHA is_subject_of = ROOT }
+			any_country = { original_tag = TOG is_subject_of = ROOT }
+			any_country = { original_tag = DAH is_subject_of = ROOT }
+			any_country = { original_tag = NGR is_subject_of = ROOT }
+			any_country = { original_tag = NGA is_subject_of = ROOT }
+			any_country = { original_tag = CHA is_subject_of = ROOT }
+			NOT = { has_government = communism }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = WES
+					original_tag = MRT
+					original_tag = MLI
+					original_tag = SEN
+					original_tag = GAM
+					original_tag = GNB
+					original_tag = GNA
+					original_tag = SIE
+					original_tag = IVO
+					original_tag = VOL
+					original_tag = GHA
+					original_tag = TOG
+					original_tag = DAH
+					original_tag = NGR
+					original_tag = NGA
+					original_tag = CHA
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = WAP_tooltip
+			hidden_effect = {
+				every_country = {
 					limit = {
-						is_core_of = BOL
+						original_tag = IVO
+						is_subject_of = ROOT
 					}
-					add_core_of = BRA
-				}
-				every_state = {
-					limit = {
-						is_core_of = CHL
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = WES
+								is_core_of = MRT
+								is_core_of = MLI
+								is_core_of = SEN
+								is_core_of = GAM
+								is_core_of = GNB
+								is_core_of = GNA
+								is_core_of = SIE
+								is_core_of = GHA
+								is_core_of = VOL
+								is_core_of = TOG
+								is_core_of = DAH
+								is_core_of = NGR
+								is_core_of = NGA
+								is_core_of = CHA
+								is_core_of = LIB
+							}
+						}
+						add_core_of = PREV
 					}
-					add_core_of = BRA
-				}
-				every_state = {
-					limit = {
-						is_core_of = ECU
-					}
-					add_core_of = BRA
-				}
-				every_state = {
-					limit = {
-						is_core_of = PAR
-					}
-					add_core_of = BRA
-				}
-				every_state = {
-					limit = {
-						is_core_of = PRU
-					}
-					add_core_of = BRA
-				}
-				every_state = {
-					limit = {
-						is_core_of = URG
-					}
-					add_core_of = BRA
-				}
-				ARG = {
-					every_unit_leader = {
-					set_nationality = BRA
-					}
-				}
-				VEN = {
-					every_unit_leader = {
-					set_nationality = BRA
-					}
-				}
-				COL = {
-					every_unit_leader = {
-					set_nationality = BRA
-					}
+					annex_country = { target = WES transfer_troops = yes }
+					annex_country = { target = MRT transfer_troops = yes }
+					annex_country = { target = MLI transfer_troops = yes }
+					annex_country = { target = SEN transfer_troops = yes }
+					annex_country = { target = GAM transfer_troops = yes }
+					annex_country = { target = GNB transfer_troops = yes }
+					annex_country = { target = GNA transfer_troops = yes }
+					annex_country = { target = SIE transfer_troops = yes }
+					annex_country = { target = GHA transfer_troops = yes }
+					annex_country = { target = VOL transfer_troops = yes }
+					annex_country = { target = TOG transfer_troops = yes }
+					annex_country = { target = DAH transfer_troops = yes }
+					annex_country = { target = NGR transfer_troops = yes }
+					annex_country = { target = NGA transfer_troops = yes }
+					annex_country = { target = CHA transfer_troops = yes }
+					set_cosmetic_tag = WA_Puppet
 				}
 			}
 		}
@@ -1070,10 +1119,10 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			ETH = { is_puppet_of = ROOT }
-			SOM = { is_puppet_of = ROOT }
-			DJI = { is_puppet_of = ROOT }
-			ERI = { is_puppet_of = ROOT }
+			any_country = { original_tag = ETH is_subject_of = ROOT }
+			any_country = { original_tag = SOM is_subject_of = ROOT }
+			any_country = { original_tag = ERI is_subject_of = ROOT }
+			NOT = { has_government = communism }
 		}
 
 		fire_only_once = yes
@@ -1097,56 +1146,48 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = EAP_tooltip
 			hidden_effect = {
-				random_country = {
-				limit = {
-					original_tag = ETH
-					OVERLORD = { original_tag = ROOT }
-				}
-				set_cosmetic_tag = EAP_Puppet
-				}
-				ETH = { 
+				every_country = {
+					limit = {
+						original_tag = ETH
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = SOM
+								is_core_of = DJI
+								is_core_of = ERI
+								is_core_of = KEN
+							}
+						}
+						add_core_of = PREV
+					}
+
+					add_state_core = 549
 					annex_country = { target = SOM transfer_troops = yes } 
-				}
-				ETH = { 
-					annex_country = { target = DJI transfer_troops = yes } 
-				}
-				ETH = { 
 					annex_country = { target = ERI transfer_troops = yes } 
-				}
-				every_state = {
-					limit = {
-						is_core_of = SOM
-					}
-					add_core_of = ETH
-				}
-				every_state = {
-					limit = {
-						is_core_of = DIJ
-					}
-					add_core_of = ETH
-				}
-				every_state = {
-					limit = {
-						is_core_of = ERI
-					}
-					add_core_of = ETH
-				}
-				every_state = {
-					limit = {
-						is_core_of = KEN
-					}
-					add_core_of = ETH
+					set_cosmetic_tag = EA_Puppet
 				}
 			}
 		}
 	}
-	create_iberia_puppet = {
+	create_equatorial_african_puppet = {
 
 		icon = generic_form_nation
 		
 		available = {
-			SPR = { is_puppet_of = ROOT }
-			POR = { is_puppet_of = ROOT }
+			any_country = { original_tag = CMR is_subject_of = ROOT }
+			any_country = { original_tag = CAR is_subject_of = ROOT }
+			any_country = { original_tag = GAB is_subject_of = ROOT }
+			any_country = { original_tag = RCG is_subject_of = ROOT }
+			any_country = { original_tag = COG is_subject_of = ROOT }
+			any_country = { original_tag = UGA is_subject_of = ROOT }
+			any_country = { original_tag = BRD is_subject_of = ROOT }
+			any_country = { original_tag = RWA is_subject_of = ROOT }
+			any_country = { original_tag = TZN is_subject_of = ROOT }
+			any_country = { original_tag = EQG is_subject_of = ROOT }
+			NOT = { has_government = communism }
 		}
 
 		fire_only_once = yes
@@ -1158,31 +1199,128 @@ formable_puppets = {
 		visible = {
 			any_country = {
 				OR = {
-					original_tag = SPR
-					original_tag = POR
+					original_tag = CMR
+					original_tag = CAR
+					original_tag = GAB
+					original_tag = RCG
+					original_tag = COG
+					original_tag = UGA
+					original_tag = BRD
+					original_tag = RWA
+					original_tag = TZN
+					original_tag = EQG
 				}
 				is_subject_of = ROOT
 			}
 		}
 
 		complete_effect = {
-			custom_effect_tooltip = IBP_tooltip
+			custom_effect_tooltip = EQP_tooltip
 			hidden_effect = {
-				random_country = {
+				every_country = {
 					limit = {
-						original_tag = SPR
-						OVERLORD = { original_tag = ROOT }
+						original_tag = COG
+						is_subject_of = ROOT
 					}
-					set_cosmetic_tag = IBP_Puppet
-				}		
-				SPR = { 
-					annex_country = { target = POR transfer_troops = yes }
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = CMR
+								is_core_of = CAR
+								is_core_of = GAB
+								is_core_of = RCG
+								is_core_of = UGA
+								is_core_of = BRD
+								is_core_of = RWA
+								is_core_of = TZN
+								is_core_of = EQG
+								state = 705
+							}
+						}
+						add_core_of = PREV
+					}
+
+					annex_country = { target = CMR transfer_troops = yes }
+					annex_country = { target = CAR transfer_troops = yes }
+					annex_country = { target = GAB transfer_troops = yes }
+					annex_country = { target = RCG transfer_troops = yes }
+					annex_country = { target = UGA transfer_troops = yes }
+					annex_country = { target = BRD transfer_troops = yes }
+					annex_country = { target = RWA transfer_troops = yes }
+					annex_country = { target = TZN transfer_troops = yes }
+					annex_country = { target = EQG transfer_troops = yes }
+					set_cosmetic_tag = EQ_Puppet
+					if = {
+						limit = {
+							OVERLORD = { controls_state = 705 }
+						}
+						transfer_state = 705
+					}
 				}
-				every_state = {
+			}
+		}
+	}
+	create_north_african_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = EGY is_subject_of = ROOT }
+			any_country = { original_tag = LBA is_subject_of = ROOT }
+			any_country = { original_tag = TUN is_subject_of = ROOT }
+			any_country = { original_tag = ALG is_subject_of = ROOT }
+			any_country = { original_tag = MOR is_subject_of = ROOT }
+			NOT = { has_government = communism }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = EGY
+					original_tag = LBA
+					original_tag = TUN
+					original_tag = ALG
+					original_tag = MOR
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = NAF_tooltip
+			hidden_effect = {
+				every_country = {
 					limit = {
-						is_core_of = POR
+						original_tag = EGY
+						is_subject_of = ROOT
 					}
-					add_core_of = SPR
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = LBA
+								is_core_of = TUN
+								is_core_of = ALG
+								is_core_of = MOR
+							}
+						}
+						add_core_of = PREV
+					}
+
+					add_state_core = 767
+					add_state_core = 551
+					annex_country = { target = LBA transfer_troops = yes }
+					annex_country = { target = TUN transfer_troops = yes }
+					annex_country = { target = ALG transfer_troops = yes }
+					annex_country = { target = MOR transfer_troops = yes }
+					set_cosmetic_tag = NAF_Puppet
 				}
 			}
 		}
@@ -1192,16 +1330,12 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			HOL = { is_puppet_of = ROOT }
-			BEL = { is_puppet_of = ROOT }
-			LUX = { is_puppet_of = ROOT }
-			FRA = { is_puppet_of = ROOT }
-			ITA = { is_puppet_of = ROOT }
-			OR = {
-				GER = { is_puppet_of = ROOT }
-				WGR = { is_puppet_of = ROOT }
-				DDR = { is_puppet_of = ROOT }
-			}
+			any_country = { original_tag = HOL is_subject_of = ROOT }
+			any_country = { original_tag = BEL is_subject_of = ROOT }
+			any_country = { original_tag = LUX is_subject_of = ROOT }
+			any_country = { original_tag = FRA is_subject_of = ROOT }
+			any_country = { original_tag = ITA is_subject_of = ROOT }
+			any_country = { original_tag = GER is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -1229,94 +1363,34 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = EUP_tooltip
 			hidden_effect = {
-				FRA = { 
-					set_cosmetic_tag = EUP_Puppet
-					set_capital = 6
+				create_dynamic_country = {
+					original_tag = BEL
+					set_temp_variable = { EU = this }
+
+					set_cosmetic_tag = EU_Puppet
+					set_capital = { state = 6 }
+
+					every_state = {
+						limit = {
+							is_on_continent = europe
+							NOT = { 
+								is_core_of = ROOT
+							}
+						}
+						add_core_of = EU
+					}
 					
 					annex_country = { target = HOL transfer_troops = yes }
-					annex_country = { target = BEL transfer_troops = yes }
 					annex_country = { target = LUX transfer_troops = yes }
 					annex_country = { target = FRA transfer_troops = yes }
 					annex_country = { target = ITA transfer_troops = yes }
 					annex_country = { target = GER transfer_troops = yes }
-					annex_country = { target = WGR transfer_troops = yes }
-					annex_country = { target = DDR transfer_troops = yes }
-				}
-				every_state = {
-					limit = {
-						is_on_continent = europe
-						NOT = { 
-							is_core_of = ROOT
-							is_core_of = SOV 
-						}
-					}
-					add_core_of = FRA
-				}
-				HOL = { every_unit_leader = { set_nationality = FRA } }
-				BEL = { every_unit_leader = { set_nationality = FRA } }
-				LUX = { every_unit_leader = { set_nationality = FRA } }
-				FRA = { every_unit_leader = { set_nationality = FRA } }
-				ITA = { every_unit_leader = { set_nationality = FRA } }
-				GER = { every_unit_leader = { set_nationality = FRA } }
-				WGR = { every_unit_leader = { set_nationality = FRA } }
-				DDR = { every_unit_leader = { set_nationality = FRA } }
-			}
-		}
-	}
-	create_south_african_puppet = {
 
-		icon = generic_form_nation
-		
-		available = {
-			SAF = { is_puppet_of = ROOT }
-			ZIM = { is_puppet_of = ROOT }
-			BOT = { is_puppet_of = ROOT }
-			MZB = { is_puppet_of = ROOT }
-		}
-
-		fire_only_once = yes
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		visible = {
-			any_country = {
-				OR = {
-					original_tag = SAF
-					original_tag = ZIM
-					original_tag = BOT
-					original_tag = MZB
-				}
-				is_subject_of = ROOT
-			}
-		}
-
-		complete_effect = {
-			custom_effect_tooltip = SFP_tooltip
-			hidden_effect = {
-				random_country = {
-					limit = {
-						original_tag = SAF
-						OVERLORD = { original_tag = ROOT }
-					}
-					set_cosmetic_tag = SFP_Puppet
-				}		
-				SAF = { 
-					annex_country = { target = ZIM transfer_troops = yes }
-					annex_country = { target = BOT transfer_troops = yes }
-					annex_country = { target = MZB transfer_troops = yes }
-				}
-				every_state = {
-					limit = {
-						OR = {
-							is_core_of = ZIM
-							is_core_of = BOT
-							is_core_of = MZB
-							is_core_of = MAD
-						}
-					}
-					add_core_of = SAF
+					HOL = { every_unit_leader = { set_nationality = EU } }
+					LUX = { every_unit_leader = { set_nationality = EU } }
+					FRA = { every_unit_leader = { set_nationality = EU } }
+					ITA = { every_unit_leader = { set_nationality = EU } }
+					GER = { every_unit_leader = { set_nationality = EU } }
 				}
 			}
 		}
@@ -1326,12 +1400,12 @@ formable_puppets = {
 		icon = generic_form_nation
 		
 		available = {
-			AST = { is_puppet_of = ROOT }
-			NZL = { is_puppet_of = ROOT }
-			PNG = { is_puppet_of = ROOT }
-			SOL = { is_puppet_of = ROOT }
-			FIJ = { is_puppet_of = ROOT }
-			SAM = { is_puppet_of = ROOT }
+			any_country = { original_tag = AST is_subject_of = ROOT }
+			any_country = { original_tag = NZL is_subject_of = ROOT }
+			any_country = { original_tag = PNG is_subject_of = ROOT }
+			any_country = { original_tag = SOL is_subject_of = ROOT }
+			any_country = { original_tag = FIJ is_subject_of = ROOT }
+			any_country = { original_tag = SAM is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -1357,46 +1431,48 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = ASP_tooltip
 			hidden_effect = {
-				random_country = {
+				every_country = {
 					limit = {
 						original_tag = AST
-						OVERLORD = { original_tag = ROOT }
+						is_subject_of = ROOT
 					}
-					set_cosmetic_tag = ASP_Puppet
-				}		
-				AST = { 
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = FIJ
+								is_core_of = SAM
+								is_on_continent = australia
+							}
+						}
+						add_core_of = PREV
+					}
+
 					annex_country = { target = NZL transfer_troops = yes }
 					annex_country = { target = PNG transfer_troops = yes }
 					annex_country = { target = SOL transfer_troops = yes }
 					annex_country = { target = FIJ transfer_troops = yes }
 					annex_country = { target = SAM transfer_troops = yes }
+					set_cosmetic_tag = AS_Puppet
+					set_temp_variable = { puppet_state = this }
+					NZL = { every_unit_leader = { set_nationality = puppet_state } }
 				}
-				every_state = {
-					limit = {
-						OR = {
-							is_core_of = FIJ
-							is_core_of = SAM
-							is_on_continent = australia
-						}
-					}
-					add_core_of = AST
-				}
-				NZL = { every_unit_leader = { set_nationality = AST } }
-				PNG = { every_unit_leader = { set_nationality = AST } }
 			}
 		}
 	}
-	create_australasian_puppet = {
+	create_trans_siberian_puppet = {
 
 		icon = generic_form_nation
 		
 		available = {
-			AST = { is_puppet_of = ROOT }
-			NZL = { is_puppet_of = ROOT }
-			PNG = { is_puppet_of = ROOT }
-			SOL = { is_puppet_of = ROOT }
-			FIJ = { is_puppet_of = ROOT }
-			SAM = { is_puppet_of = ROOT }
+			any_country = { original_tag = ALT is_subject_of = ROOT }
+			any_country = { original_tag = OVO is_subject_of = ROOT }
+			any_country = { original_tag = YAM is_subject_of = ROOT }
+			any_country = { original_tag = TAY is_subject_of = ROOT }
+			any_country = { original_tag = YAK is_subject_of = ROOT }
+			any_country = { original_tag = BYA is_subject_of = ROOT }
+			any_country = { original_tag = FER is_subject_of = ROOT }
+			any_country = { original_tag = TAN is_subject_of = ROOT }
 		}
 
 		fire_only_once = yes
@@ -1408,12 +1484,78 @@ formable_puppets = {
 		visible = {
 			any_country = {
 				OR = {
-					original_tag = AST
-					original_tag = NZL
-					original_tag = PNG
-					original_tag = SOL
-					original_tag = FIJ
-					original_tag = SAM
+					original_tag = ALT
+					original_tag = OVO
+					original_tag = YAM
+					original_tag = TAY
+					original_tag = BYA
+					original_tag = FER
+					original_tag = TAN
+				}
+				is_subject_of = ROOT
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SBP_tooltip
+			hidden_effect = {
+				every_country = {
+					limit = {
+						original_tag = FER
+						is_subject_of = ROOT
+					}
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = ALT
+								is_core_of = OVO
+								is_core_of = YAM
+								is_core_of = TAY
+								is_core_of = BYA
+								is_core_of = TAN
+							}
+						}
+						add_core_of = PREV
+					}
+
+					annex_country = { target = ALT transfer_troops = yes }
+					annex_country = { target = OVO transfer_troops = yes }
+					annex_country = { target = YAM transfer_troops = yes }
+					annex_country = { target = TAY transfer_troops = yes }
+					annex_country = { target = BYA transfer_troops = yes }
+					annex_country = { target = TAN transfer_troops = yes }
+					set_cosmetic_tag = SB_Puppet
+				}
+			}
+		}
+	}
+	create_idel_ural_puppet = {
+
+		icon = generic_form_nation
+		
+		available = {
+			any_country = { original_tag = MEL is_subject_of = ROOT }
+			any_country = { original_tag = CHU is_subject_of = ROOT }
+			any_country = { original_tag = TAT is_subject_of = ROOT }
+			any_country = { original_tag = UDM is_subject_of = ROOT }
+			any_country = { original_tag = BSK is_subject_of = ROOT }
+		}
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			any_country = {
+				OR = {
+					original_tag = MEL
+					original_tag = CHU
+					original_tag = TAT
+					original_tag = UDM
+					original_tag = BSK
 				}
 				is_subject_of = ROOT
 			}
@@ -1422,33 +1564,54 @@ formable_puppets = {
 		complete_effect = {
 			custom_effect_tooltip = ASP_tooltip
 			hidden_effect = {
-				random_country = {
+				every_country = {
 					limit = {
-						original_tag = AST
-						OVERLORD = { original_tag = ROOT }
+						original_tag = TAT
+						is_subject_of = ROOT
 					}
-					set_cosmetic_tag = ASP_Puppet
-				}		
-				AST = { 
-					annex_country = { target = NZL transfer_troops = yes }
-					annex_country = { target = PNG transfer_troops = yes }
-					annex_country = { target = SOL transfer_troops = yes }
-					annex_country = { target = FIJ transfer_troops = yes }
-					annex_country = { target = SAM transfer_troops = yes }
-				}
-				every_state = {
-					limit = {
-						OR = {
-							is_core_of = FIJ
-							is_core_of = SAM
-							is_on_continent = australia
+
+					every_state = {
+						limit = {
+							OR = {
+								is_core_of = MEL
+								is_core_of = CHU
+								is_core_of = TAT
+								is_core_of = UDM
+								is_core_of = BSK
+							}
 						}
+						add_core_of = PREV
 					}
-					add_core_of = AST
+
+					annex_country = { target = MEL transfer_troops = yes }
+					annex_country = { target = CHU transfer_troops = yes }
+					annex_country = { target = TAT transfer_troops = yes }
+					annex_country = { target = UDM transfer_troops = yes }
+					annex_country = { target = BSK transfer_troops = yes }
+					set_cosmetic_tag = IU_Puppet
 				}
-				NZL = { every_unit_leader = { set_nationality = AST } }
-				PNG = { every_unit_leader = { set_nationality = AST } }
 			}
+		}
+	}
+	reset_cosmetic_tag_USA_GER = {
+
+		icon = generic_form_nation
+		
+		available = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		visible = {
+			has_country_flag = reset_cosmetic_tag_USA_GER
+		}
+
+		complete_effect = {
+			drop_cosmetic_tag = yes
+			set_cosmetic_tag = USA_GER
 		}
 	}
 }

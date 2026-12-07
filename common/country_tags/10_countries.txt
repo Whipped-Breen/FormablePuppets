@@ -1,4 +1,2 @@
 PSA = "countries/PSA.txt"
 RSA = "countries/Rockies.txt"
-AMC = "countries/Amazon.txt"
-CDL = "countries/Cordillera de Lípez.txt"
