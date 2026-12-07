@@ -1,0 +1,162 @@
+add_namespace = fpn
+
+country_event = {
+	id = fpn.1
+	title = fpn.1.t
+	desc = fpn.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	fire_only_once = yes
+
+	trigger = {
+		USA = {
+			surrender_progress > 0.8
+		}
+		GER = {
+			has_war_with = USA
+		}
+	}
+
+	option = {
+		name = fpn.1.a
+		ai_chance = {
+			base = 1
+		}
+		PSA = {
+			add_state_core = 386
+			add_state_core = 385
+			add_state_core = 377
+			add_state_core = 379
+			add_state_core = 378
+			add_state_core = 463
+			add_state_core = 471
+			add_state_core = 739
+			add_state_core = 340
+			add_state_core = 473
+			add_state_core = 740
+			add_state_core = 484
+			add_state_claim = 483
+			
+			set_state_controller = 386
+			set_state_controller = 385
+			set_state_controller = 377
+			set_state_controller = 379
+			set_state_controller = 463
+			set_state_controller = 471
+			set_state_controller = 739
+			set_state_controller = 340
+			set_state_controller = 473
+			set_state_controller = 740
+			set_state_controller = 484
+			set_state_controller = 483
+			set_state_controller = 629
+
+			transfer_state = 378
+		}
+		
+		JAP = { set_autonomy = { target = PSA autonomy_state = autonomy_wtt_imperial_protectorate } }
+		
+		RSA = {
+			add_state_core = 388
+			add_state_core = 381
+			add_state_core = 382
+			add_state_core = 377
+			add_state_core = 380
+			add_state_core = 387
+			add_state_core = 470
+			add_state_core = 469
+			add_state_core = 472
+			add_state_core = 376
+			add_state_core = 482
+			add_state_core = 481
+			
+			transfer_state = 388
+			transfer_state = 381
+			transfer_state = 382
+			transfer_state = 380
+			transfer_state = 387
+			transfer_state = 470
+			transfer_state = 469
+			transfer_state = 472
+			transfer_state = 376
+#			transfer_state = 482
+#			transfer_state = 481
+		}
+		AMC = {
+			add_state_core = 306
+			add_state_core = 486
+			add_state_core = 495
+			add_state_core = 280
+		}
+		CDL = {
+			add_state_core = 508
+			add_state_core = 509
+			add_state_core = 511
+		}
+	}
+	
+	option = {
+		name = fpn.1.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+country_event = {
+	id = fpn.2
+	title = fpn.2.t
+	desc = fpn.2.d
+	picture = GFX_report_event_german_reichstag_gathering
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		USA = {
+			is_subject_of = GER
+		}
+		GER = {
+			has_government = fascism
+		}
+	}
+
+	option = { 
+		name = fpn.2.a
+		ai_chance = {
+			base = 1
+		}
+		set_province_name = { id = 3957 name = "Hitlerburg"}
+		USA = { add_stability = -0.05 }
+	}
+
+	option = {
+		name = fpn.2.b
+		ai_chance = {
+			base = 0
+		}
+		add_stability = -0.05 
+	}
+}
+country_event = {
+	id = fpn.3
+	title = fpn.3.t
+	desc = fpn.3.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	fire_only_once = yes
+	
+	hidden = yes
+	
+#	trigger = {
+#		BRA = {
+#			surrender_progress > 0.6
+#		}
+#		GER = {
+#			has_war_with = BRA
+#		}
+#	}
+
+	immediate = {
+		
+	}
+}
